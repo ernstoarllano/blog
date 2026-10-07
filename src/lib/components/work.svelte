@@ -7,20 +7,22 @@
             <li class="flex justify-between">
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between">
-                        <p>Senior Engineer II, Full Stack at Dispel</p>
-                        <time class="text-xs text-zinc-400">Sep 22 - Dec 25</time>
+                        <p>Software Engineer II at Switch</p>
+                        <time class="text-xs text-zinc-400">Feb 26 - Present</time>
                     </div>
-                    <span class="text-xs text-zinc-400">Dispel delivers a zero trust remote access and real-time data-streaming platform for industrial control systems (OT/ICS), enabling secure, scalable connectivity and reducing downtime and operational risk across manufacturing, utilities, and energy environments.</span>
+                    <span class="text-xs text-zinc-400">Global technology infrastructure company operating advanced AI and hyperscale data centers.
+                    </span>
                 </div>
             </li>
             <li class="flex justify-between">
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between">
-                        <p>Senior Full Stack Web Developer at Indio</p>
-                        <time class="text-xs text-zinc-400">Jul 15 - Sep 22</time>
-                    </div>                    
-                    <span class="text-xs text-zinc-400">Indio delivers a cloud-based reservation and property-management platform for RV parks and campgrounds, enabling unified booking, billing, and operations and increasing occupancy, revenue consistency, and overall park efficiency.</span>
-                </div>                
+                        <p>Software Engineer II at Dispel</p>
+                        <time class="text-xs text-zinc-400">Sep 22 - Dec 25</time>
+                    </div>
+                    <span class="text-xs text-zinc-400">Zero trust remote access and real-time data-streaming platform for industrial control systems (OT/ICS).
+                    </span>
+                </div>
             </li>
         </ul>
     </div>

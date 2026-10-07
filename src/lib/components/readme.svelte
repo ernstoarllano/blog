@@ -11,12 +11,7 @@
                 Building systems that multiply team velocity
             </h3>
             <p>
-                The work I'm most proud of isn't solving one problem—it's
-                creating abstractions that make entire teams faster. At Dispel,
-                I built form libraries, component systems, and architectural
-                patterns that turned multi-day tasks into hours. When something
-                I build removes friction for multiple developers, that's the
-                multiplier effect I'm after.
+                The work I'm most proud of isn't solving one problem—it's creating abstractions that make entire teams faster. At Dispel, I built Sunnyside, a design system on Radix UI, along with form libraries and architectural patterns that turned repetitive, multi-step work into reusable building blocks. When something I build removes friction for multiple developers, that's the multiplier effect I'm after.
             </p>
         </div>
         <div class="space-y-2">
@@ -112,26 +107,26 @@
         <h2>A few things about me:</h2>
         <ul class="pl-4 list-disc">
             <li>
-                13 years building web platforms—from my first project (a website for my local movie theater in Imperial, CA) to enterprise SaaS
+                15 years building web platforms—from my first project (a website for my local movie theater in Imperial, CA) to enterprise SaaS
             </li>
             <li>
                 Front-end specialist with full-stack capabilities (React,
                 TypeScript, Next.js, Node.js)
             </li>
             <li>
-                Based in Flagstaff, AZ—a beautiful mountain town I love calling home
+                Based in Imperial, CA
             </li>
             <li>
                 Remote work advocate—it lets me be more present with my family while staying productive
             </li>
             <li>
-                When I'm in flow state, I code to music or podcasts (Joe Rogan, Nick Bare, Syntax)
+                When I'm in flow state, I code to music or podcasts (Nick Bare, Modern Wisdom, The Diary of a CEO)
             </li>
             <li>
                 Outside of code: I'm passionate about cooking (culinary school is on my bucket list!), photography, and drawing
             </li>
             <li>
-                Big on psychology and wellness—Rick Rubin's <em>The Creative Act: A Way of Being</em> is a favorite
+                Big on psychology and wellness—Rick Rubin's <em>The Creative Act: A Way of Being</em> is a favorite along with Nick Bare's <em>Go One More: Find the Clarity to Make Intentional, Life-Changing Choices</em>
             </li>
             <li>
                 Cold brews and iced matchas keep me going
