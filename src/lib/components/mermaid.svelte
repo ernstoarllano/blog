@@ -7,17 +7,17 @@
 	onMount(async () => {
 		const mermaid = (await import('mermaid')).default;
 		mermaid.initialize({
-			startOnLoad: true,
-			theme: 'dark',
+			startOnLoad: false,
+			theme: 'base',
 			themeVariables: {
-				darkMode: true,
-				background: '#18181b',
-				primaryColor: '#3b82f6',
-				primaryTextColor: '#fff',
+				darkMode: false,
+				background: '#eeeee7',
+				primaryColor: '#dbe8fa',
+				primaryTextColor: '#222b29',
 				primaryBorderColor: '#1e40af',
 				lineColor: '#6b7280',
-				secondaryColor: '#10b981',
-				tertiaryColor: '#f59e0b',
+				secondaryColor: '#dce9d8',
+				tertiaryColor: '#ece6d5',
 			}
 		});
 
@@ -27,4 +27,9 @@
 	});
 </script>
 
-<pre bind:this={container} class='bg-zinc-900 border border-zinc-800 rounded-lg [&>svg]:mx-auto'>{diagram}</pre>
+<pre bind:this={container} class='diagram'>{diagram}</pre>
+
+<style>
+ .diagram{background:#eeeee7;border:1px solid var(--line);padding:20px;border-radius:4px;color:var(--ink);font-size:12px;white-space:pre-wrap}
+ .diagram :global(svg){display:block;margin:auto;max-width:100%;height:auto}
+</style>

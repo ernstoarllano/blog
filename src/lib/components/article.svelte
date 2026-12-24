@@ -21,15 +21,26 @@
 	);
 </script>
 
-<div class="max-w-[700px] mx-auto px-4 md:px-0 pt-24 md:pt-44 pb-16">
-	<article class="space-y-8">
-		<header>
-            <a href="/" class="text-sm text-zinc-300 mb-4 inline-flex">← Back to home</a>
-            <h1>
-                {title}
-            </h1>
-            <time datetime={datetime}>{formattedDate}</time>
-        </header>
-        {@render children?.()}
-    </article>
-</div>
+<svelte:head>
+ <title>{title} — Ernesto Arellano</title>
+ <meta property="og:title" content={title} />
+ <meta property="og:type" content="article" />
+ <meta property="article:published_time" content={datetime} />
+</svelte:head>
+<main class="reading">
+ <article>
+  <header class="article-heading">
+   <a class="back" href="/blog">← All writing</a>
+   <h1>{title}</h1>
+   <div class="byline"><span>Ernesto Arellano</span><span aria-hidden="true">/</span><time datetime={datetime}>{formattedDate}</time></div>
+  </header>
+  {@render children()}
+  <footer class="article-end"><span>Thanks for reading.</span><a href="/blog">More essays ↗</a></footer>
+ </article>
+</main>
+<style>
+ .article-heading{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+ .article-heading .back{font:10px monospace;letter-spacing:.5px;text-decoration:none}
+ .byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:11px/1.8 monospace;color:var(--muted)}
+ .article-end{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:24px;margin-top:48px;font-size:12px;color:var(--muted)}
+</style>

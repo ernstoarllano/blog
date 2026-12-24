@@ -1,0 +1,60 @@
+---
+title: "From Engineer to Orchestrator: The AI-Native Shift"
+date: "2026-12-04"
+---
+
+## A Different Reality in 2026
+
+At the beginning of 2026, I joined a company that fully embraced AI, not just within engineering, but across product, design, and other disciplines.
+
+After spending much of 2025 advocating for AI adoption in a more traditional environment, seeing this firsthand was refreshing.
+
+AI wasn't simply a tool for writing code faster. It was becoming part of how teams planned, designed, communicated, and delivered products.
+
+The biggest change wasn't necessarily the technology. It was how people approached their work.
+
+## From Engineer to Orchestrator
+
+One perspective from a manager really stuck with me: We're no longer just software engineers. We're becoming engineering managers who can spin up and manage multiple engineers simultaneously.
+
+That's exactly the mindset shift I've experienced in my own workflow.
+
+Instead of personally handling every step of implementation, I'm increasingly focused on orchestrating AI agents to take work from Jira requirements through planning, implementation, testing, and delivery.
+
+I'm thinking less about writing every line of code and more about breaking down problems, delegating responsibilities, providing context, reviewing outcomes, and ensuring everything comes together.
+
+The role starts to look a lot like managing an engineering team, except the execution capacity is increasingly powered by AI agents.
+
+## Moving Up the Stack
+
+Another important part of this shift is what my manager describes as moving up the stack.
+
+As AI takes on more implementation work, engineers can spend more time on the things that require human judgment: understanding business needs, building stakeholder relationships, clarifying requirements, challenging assumptions, and aligning teams around solutions.
+
+An AI agent can implement a feature, but it can't replace the value of understanding why that feature matters or building trust with the people depending on it.
+
+Communication, collaboration, technical direction, and ownership become increasingly important.
+
+We're moving beyond simply receiving requirements and writing code. We're becoming more involved in shaping what gets built and ensuring we're solving the right problems.
+
+## The Skills That Matter Next
+
+I don't believe engineering fundamentals are becoming less important. They're becoming more important.
+
+When AI can generate significant amounts of code, understanding architecture, evaluating trade-offs, identifying edge cases, and recognizing poor implementations become critical.
+
+The modern engineer needs to know how to delegate, orchestrate, review, and take responsibility for the outcome.
+
+Equally important is knowing how to work with people, understand their needs, and translate business problems into technical solutions.
+
+## Looking Ahead
+
+My experience moving from an organization cautious about AI adoption to one that fully embraces it has reinforced my belief that this shift is much bigger than code generation.
+
+The future engineer is part architect, part orchestrator, part strategist, and part relationship builder.
+
+We're moving up the stack, spending less time focused exclusively on implementation and more time directing intelligence, aligning people, solving problems, and owning outcomes.
+
+**Less time writing every line of code. More time directing how software gets built.**
+
+The next generation of engineering workflows won't just be AI-assisted. They'll be AI-native.
