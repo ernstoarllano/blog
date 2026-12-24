@@ -1,6 +1,8 @@
 ---
 title: "Building Form Abstractions That Multiply Team Velocity"
 date: "2023-03-01"
+category: "Developer experience"
+description: "Turning repetitive form logic into reusable, type-safe building blocks that make the whole team faster."
 ---
 
 <script>

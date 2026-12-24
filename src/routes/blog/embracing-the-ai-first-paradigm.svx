@@ -1,6 +1,8 @@
 ---
 title: "Embracing the AI-First Paradigm"
 date: "2026-01-04"
+category: "AI & workflows"
+description: "What I learned advocating for AI adoption, and how I approach planning, implementation, and validation with AI."
 ---
 
 ## The Reality I Experienced in 2025

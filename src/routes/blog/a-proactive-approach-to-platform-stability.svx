@@ -1,6 +1,8 @@
 ---
 title: "A Proactive Approach to Platform Stability"
 date: "2025-11-26"
+category: "Architecture"
+description: "Building a platform that keeps working when individual requests fail, with independent loading, caching, and recovery."
 ---
 
 <script>

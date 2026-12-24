@@ -1,6 +1,8 @@
 ---
 title: "Making API Integrations Repeatable"
 date: "2025-12-22"
+category: "Architecture"
+description: "Replacing one-off API integrations with shared foundations for authentication, connections, and repeatable jobs."
 ---
 
 <script>

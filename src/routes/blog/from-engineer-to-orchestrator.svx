@@ -1,6 +1,8 @@
 ---
 title: "From Engineer to Orchestrator: The AI-Native Shift"
 date: "2026-12-04"
+category: "AI & workflows"
+description: "How working with AI agents is shifting my attention toward architecture, collaboration, and owning the outcome."
 ---
 
 ## A Different Reality in 2026

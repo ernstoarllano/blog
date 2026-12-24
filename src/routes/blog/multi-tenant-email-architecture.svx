@@ -1,6 +1,8 @@
 ---
 title: "Multi-Tenant Email Architecture"
 date: "2023-08-01"
+category: "Architecture"
+description: "Bringing shared structure to transactional email across different brands, languages, and tenants."
 ---
 
 <script>
