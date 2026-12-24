@@ -1,4 +1,5 @@
 <script lang="ts">
+ import Arrow from '$lib/components/arrow.svelte';
     import type { Snippet } from 'svelte';
 
     interface Article {
@@ -30,12 +31,12 @@
 <main class="reading">
  <article>
   <header class="article-heading">
-   <a class="back" href="/blog">← All writing</a>
+   <a class="back" href="/blog"><Arrow direction="left" /> All writing</a>
    <h1>{title}</h1>
    <div class="byline"><span>Ernesto Arellano</span><span aria-hidden="true">/</span><time datetime={datetime}>{formattedDate}</time></div>
   </header>
   {@render children()}
-  <footer class="article-end"><span>Thanks for reading.</span><a href="/blog">More essays ↗</a></footer>
+  <footer class="article-end"><span>Thanks for reading.</span><a href="/blog">More essays <Arrow /></a></footer>
  </article>
 </main>
 <style>
