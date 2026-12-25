@@ -6,7 +6,7 @@ description: "Creating accessible, composable components and consistent patterns
 ---
 
 <script>
-	import CodeBlock from '$lib/components/code-block.svelte';
+	import CodeComparison from '$lib/components/code-comparison.svelte';
 
 	const beforeCode = `// PropTypes, manual state, custom CSS classes
 import PropTypes from 'prop-types';
@@ -73,11 +73,19 @@ I established component standards by architecting Sunnyside, a TypeScript-first 
 
 ## From Inconsistent Patterns to Standardized Components
 
-The transformation was dramatic. Here's what changed:
+Compare a custom banner implementation with alerts composed from shared primitives:
 
-<CodeBlock code={beforeCode} />
-
-<CodeBlock code={afterCode} />
+<CodeComparison
+  before={beforeCode}
+  after={afterCode}
+  label="Compare component patterns"
+  beforeLabel="Custom component logic"
+  afterLabel="Composable primitives"
+  beforeTitle="A banner with ad hoc state and styling"
+  afterTitle="Alerts composed from Sunnyside primitives"
+  beforeDescription="Each banner manages its own rendering conditions and custom CSS classes, with PropTypes defining part of the component contract."
+  afterDescription="Shared alert primitives provide consistent structure, styling, and variants, while the feature supplies its data and close behavior."
+/>
 
 ## Establishing Component Standards
 

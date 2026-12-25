@@ -6,7 +6,7 @@ description: "Turning repetitive form logic into reusable, type-safe building bl
 ---
 
 <script>
-	import CodeBlock from '$lib/components/code-block.svelte';
+	import CodeComparison from '$lib/components/code-comparison.svelte';
 
 	const beforeCode = `// Manual state management for everything
 const [data, dispatch] = useReducer((state, action) => {
@@ -66,11 +66,19 @@ I built a comprehensive form abstraction layer using React Hook Form, Zod, and T
 
 ## From Manual State Management to Declarative Forms
 
-The transformation was dramatic. Here's what changed:
+Compare hand-written state updates and validation with a schema-driven form built from shared components:
 
-<CodeBlock code={beforeCode} />
-
-<CodeBlock code={afterCode} />
+<CodeComparison
+  before={beforeCode}
+  after={afterCode}
+  label="Compare form implementations"
+  beforeLabel="Manual state and validation"
+  afterLabel="Declarative forms"
+  beforeTitle="Reducer state and field-by-field validation"
+  afterTitle="Zod schema with reusable form components"
+  beforeDescription="Each field needs its own state updates, validation calls, and error handling, repeating the same wiring across forms."
+  afterDescription="The schema defines validation and inferred types, React Hook Form manages state, and shared components handle the field and button rendering."
+/>
 
 ## Building Reusable Abstractions
 
