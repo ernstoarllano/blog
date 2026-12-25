@@ -6,28 +6,30 @@ description: "Building a platform that keeps working when individual requests fa
 ---
 
 <script>
-	import Mermaid from '$lib/components/mermaid.svelte';
-	import CodeBlock from '$lib/components/code-block.svelte';
+	import DiagramComparison from '$lib/components/diagram-comparison.svelte';
+	import CodeComparison from '$lib/components/code-comparison.svelte';
 
-	const beforeDiagram = `graph TD
-A[User Visits Dashboard] --> B[Component Mounts]
-B --> C[Fetch All Data at Once]
-C --> D{All API Calls Succeed?}
-D -->|Yes| E[✓ Page Renders]
-D -->|No| F[Page Unusable]
-F --> G[P1 Incident]`;
+	const beforeDiagram = `flowchart TD
+A[Dashboard mounts] --> B[Fetch all data together]
+B --> C{All requests succeed?}
+C -->|Yes| D[Render dashboard]
+C -->|No| E[Whole page unusable]
+E --> F[P1 incident]
+class C decision
+class D healthy
+class E,F failure`;
 
-	const afterDiagram = `graph TD
-A[User Visits Dashboard] --> B[Page Loads]
-B --> C[Each Section Loads Independently]
-
-C --> C1{Cached?}
-C1 -->|Yes| C2[✓ Instant Render]
-C1 -->|No| C3[Show Skeleton Loader]
-C3 --> C4{API Call}
-C4 -->|Success| C5[✓ Render Section]
-C4 -->|Fail| C6[Show Error + Retry]
-C6 --> C7[Rest of Page Still Works]`;
+	const afterDiagram = `flowchart TD
+A[Dashboard shell renders] --> B[Load each section independently]
+B --> C{Cached data?}
+C -->|Yes| D[Render immediately]
+C -->|No| E[Show skeleton and fetch]
+E -->|Success| F[Render section]
+E -->|Failure| G[Show error and retry]
+G --> H[Other sections stay usable]
+class C decision
+class D,F,H healthy
+class G recovery`;
 
 	const beforeCode = `// Fetch on every render, no caching, no types
 function Dashboard() {
@@ -80,17 +82,25 @@ I architected a standardized data layer built on three foundations: an OpenAPI-g
 
 ## Architecture Comparison
 
-The transformation from fragile to resilient:
+The key change is the scope of a failure. Compare the two loading paths:
 
-<Mermaid diagram={beforeDiagram} />
-
-<Mermaid diagram={afterDiagram} />
+<DiagramComparison before={beforeDiagram} after={afterDiagram} />
 
 ## The Transformation
 
-<CodeBlock code={beforeCode} />
+Compare manual fetching with typed data access and section-level loading and recovery:
 
-<CodeBlock code={afterCode} />
+<CodeComparison
+  before={beforeCode}
+  after={afterCode}
+  label="Compare dashboard implementations"
+  beforeLabel="Manual fetching"
+  afterLabel="Resilient sections"
+  beforeTitle="Component-managed requests and loading state"
+  afterTitle="Typed queries with section-level boundaries"
+  beforeDescription="Fetching and loading state are managed inside the component, without a shared cache or a local error recovery path."
+  afterDescription="A generated client provides typed data access, while each section has its own loading placeholder and error fallback."
+/>
 
 ## Impact
 

@@ -7,7 +7,7 @@ description: "Bringing shared structure to transactional email across different 
 
 <script>
 	import Mermaid from '$lib/components/mermaid.svelte';
-	import CodeBlock from '$lib/components/code-block.svelte';
+	import CodeComparison from '$lib/components/code-comparison.svelte';
 
 	const emailFlowDiagram = `graph TD
 A[Function Called] --> B[Define Email Template]
@@ -21,7 +21,10 @@ G --> H
 H -->|Yes| I[Use Requested Language]
 H -->|No| J[Fallback to English]
 I --> K[Send Email]
-J --> K`;
+J --> K
+class E,H decision
+class G,J recovery
+class K healthy`;
 
 	const beforeCode = `// Manual text with switch statements per locale
 const template = ({ locale }) => {
@@ -63,17 +66,25 @@ I architected a multi-tenant email system using React Email, TypeScript, and i18
 
 ## From Manual Text to Component-Based Architecture
 
-The transformation was dramatic. Here's what changed:
+Compare language-specific template branches with reusable email components and translation keys:
 
-<CodeBlock code={beforeCode} />
-
-<CodeBlock code={afterCode} />
+<CodeComparison
+  before={beforeCode}
+  after={afterCode}
+  label="Compare email implementations"
+  beforeLabel="Manual templates"
+  afterLabel="Reusable components"
+  beforeTitle="Language-specific template branches"
+  afterTitle="React Email with shared layout and translations"
+  beforeDescription="Each language has its own template branch, repeating content and making updates harder to keep consistent."
+  afterDescription="A shared layout handles structure, translation keys provide localized copy, and reusable components keep the email consistent."
+/>
 
 ## Intelligent Template Resolution
 
 I designed the system to handle branding and internationalization automatically through fallbacks. Here's how a reset password email flows:
 
-<Mermaid diagram={emailFlowDiagram} />
+<Mermaid diagram={emailFlowDiagram} title="Brand and language resolution" description="Use the requested branding and language where available, with explicit fallback paths before sending." />
 
 The system checks branding and language with sensible defaults, ensuring emails always send successfully while respecting client preferences when available.
 
