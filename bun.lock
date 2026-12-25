@@ -6,6 +6,7 @@
       "name": "portfolio",
       "dependencies": {
         "mermaid": "^11.12.2",
+        "prismjs": "1.30.0",
       },
       "devDependencies": {
         "@sveltejs/adapter-auto": "^7.0.0",

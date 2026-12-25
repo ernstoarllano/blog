@@ -7,6 +7,7 @@ description: "Replacing one-off API integrations with shared foundations for aut
 
 <script>
 	import CodeBlock from '$lib/components/code-block.svelte';
+	import CodeComparison from '$lib/components/code-comparison.svelte';
 
 	const beforeCode = `// Completely separate implementations
 class GuardianApi {
@@ -143,23 +144,21 @@ I established a repeatable integration framework using base classes, factory pat
 
 ## From Custom Implementations to Repeatable Patterns
 
-The transformation was dramatic. Here's what changed:
+The shared behavior moved into a base class, while each API kept its own connection logic. Switch between the examples to see the difference. These are simplified excerpts; supporting types and implementation details are omitted.
 
-<CodeBlock code={beforeCode} />
-
-<CodeBlock code={afterCode} />
+<CodeComparison before={beforeCode} after={afterCode} />
 
 ## Repeatable Job Creation
 
 I established factory functions that generate jobs with consistent error handling and monitoring, making job creation repeatable across all API variants:
 
-<CodeBlock code={factoryCode} />
+<CodeBlock code={factoryCode} title="One initialization job factory" />
 
 ## Standardized Route Architecture
 
 I established a single endpoint structure that handles all API variants through parameters, standardizing the integration pattern:
 
-<CodeBlock code={routeCode} />
+<CodeBlock code={routeCode} title="One route, API-specific dispatch" />
 
 ## Impact
 
