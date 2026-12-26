@@ -24,7 +24,7 @@
 <main class="home">
  <section class="hero" aria-labelledby="name">
   <Topography />
-  <div class="hero-top"><span>FULL-STACK SOFTWARE ENGINEER</span><span>IMPERIAL, CALIFORNIA</span></div>
+  <div class="hero-top"><span>SOFTWARE ENGINEER</span><span title="Imperial, California">32.85° N / 115.57° W</span></div>
   <div class="hero-name"><span class="small-label">A work in progress, always.</span><h1 id="name">Ernesto<br />Arellano<span class="period">.</span></h1></div>
   <div class="hero-bottom"><span>IDEA / IMPLEMENTATION / DELIVERY</span><a href="#introduction" aria-label="Explore the introduction"><Arrow direction="down-left" /></a></div>
  </section>
