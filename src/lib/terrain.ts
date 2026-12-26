@@ -2,6 +2,55 @@
 // distinct ridges and basins rather than repeating rings around a single center.
 type Point = { x: number; y: number; phaseX: number; phaseY: number };
 
+export interface Contour {
+ coordinates: Float64Array;
+ starts: Uint8Array;
+}
+let cachedTerrain: Contour[] | undefined;
+
+// Trace adjacent segments once, retaining every edge but sharing their endpoints.
+function prepareContour(points: Point[]): Contour {
+ const keys = points.map(point => `${point.x.toFixed(6)},${point.y.toFixed(6)}`);
+ const adjacency = new Map<string, number[]>();
+ keys.forEach((key, index) => {
+  const edges = adjacency.get(key) ?? [];
+  edges.push(index);
+  adjacency.set(key, edges);
+ });
+ const used = new Uint8Array(points.length / 2);
+ const ordered: Point[] = [];
+ const starts: number[] = [];
+ function trace(endpoint: number) {
+  if (used[endpoint >> 1]) return;
+  ordered.push(points[endpoint]);
+  starts.push(1);
+  let current = endpoint;
+  while (!used[current >> 1]) {
+   used[current >> 1] = 1;
+   const other = current ^ 1;
+   ordered.push(points[other]);
+   starts.push(0);
+   const next = adjacency.get(keys[other])?.find(index => !used[index >> 1]);
+   if (next === undefined) break;
+   current = next;
+  }
+ }
+ // Open contours first, followed by closed loops.
+ for (const edges of adjacency.values()) if (edges.length === 1) trace(edges[0]);
+ for (let index = 0; index < points.length; index += 2) trace(index);
+ const coordinates = new Float64Array(ordered.length * 6);
+ ordered.forEach((point, index) => {
+  const offset = index * 6;
+  coordinates[offset] = point.x;
+  coordinates[offset + 1] = point.y;
+  coordinates[offset + 2] = Math.sin(point.phaseX) * 14;
+  coordinates[offset + 3] = Math.cos(point.phaseX) * 14;
+  coordinates[offset + 4] = Math.sin(point.phaseY) * 12;
+  coordinates[offset + 5] = Math.cos(point.phaseY) * 12;
+ });
+ return { coordinates, starts: Uint8Array.from(starts) };
+}
+
 function hash(x: number, y: number) {
  let value = Math.imul(x, 374761393) + Math.imul(y, 668265263);
  value = Math.imul(value ^ (value >>> 13), 1274126177);
@@ -17,7 +66,8 @@ function noise(x: number, y: number) {
  return top * (1 - v) + bottom * v;
 }
 
-export function createTerrain() {
+export function createTerrain(): Contour[] {
+ if (cachedTerrain) return cachedTerrain;
  const columns = 180, rows = 92;
  const left = -40, top = -40, width = 1080, height = 560;
  const values: number[][] = [];
@@ -41,7 +91,7 @@ export function createTerrain() {
   }
  }
  const cases: number[][][] = [[], [[3,0]], [[0,1]], [[3,1]], [[1,2]], [], [[0,2]], [[3,2]], [[2,3]], [[0,2]], [], [[1,2]], [[1,3]], [[0,1]], [[3,0]], []];
- return Array.from({ length: 42 }, (_, index) => {
+ cachedTerrain = Array.from({ length: 42 }, (_, index) => {
   const level = minimum + (maximum - minimum) * (.055 + index / 46);
   const points: Point[] = [];
   for (let row = 0; row < rows; row++) {
@@ -64,14 +114,22 @@ export function createTerrain() {
     }
    }
   }
-  return points;
+  return prepareContour(points);
  });
+ return cachedTerrain;
 }
 
-export function terrainPath(points: Point[], time = 0) {
- return points.map((point, i) => {
-  const x = point.x + (Math.sin(point.phaseX + time * .45) - Math.sin(point.phaseX)) * 14;
-  const y = point.y + (Math.sin(point.phaseY + time * .36) - Math.sin(point.phaseY)) * 12;
-  return `${i % 2 === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
- }).join('');
+// Angle addition reduces per-point sine calls to four calls per contour/frame.
+export function terrainPath(contour: Contour, time = 0) {
+ const sinX = Math.sin(time * .45), cosX = Math.cos(time * .45) - 1;
+ const sinY = Math.sin(time * .36), cosY = Math.cos(time * .36) - 1;
+ const { coordinates, starts } = contour;
+ const parts = new Array<string>(starts.length);
+ for (let index = 0; index < starts.length; index++) {
+  const offset = index * 6;
+  const x = coordinates[offset] + coordinates[offset + 2] * cosX + coordinates[offset + 3] * sinX;
+  const y = coordinates[offset + 1] + coordinates[offset + 4] * cosY + coordinates[offset + 5] * sinY;
+  parts[index] = `${starts[index] ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+ }
+ return parts.join('');
 }

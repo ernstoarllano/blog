@@ -62,6 +62,6 @@
 
 <style>
  svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,#0002,black 60%)}
- path{fill:none;stroke:url(#terrain-ink);stroke-width:.75;stroke-linecap:round;opacity:.7}
+ path{fill:none;stroke:url(#terrain-ink);stroke-width:.75;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
  .major{opacity:1;stroke-width:1.15}
 </style>
